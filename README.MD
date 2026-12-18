@@ -1,113 +1,73 @@
-# ⛽ Sistema de Posto de Gasolina
+# Sistema de Posto de Gasolina
 
-API REST desenvolvida em **Java com Spring Boot** para o gerenciamento de um posto de gasolina.  
-O sistema permite **registrar combustíveis, controlar estoque, registrar vendas e calcular valores totais** de forma automatizada.  
+API REST em Java com Spring Boot para gerenciamento de um posto de gasolina: listagem de combustíveis, registro de venda de combustível com cálculo do valor total e cadastro/consulta de usuários.
 
-Projeto criado com o objetivo de **aprimorar conhecimentos em lógica de negócio, JPA/Hibernate, persistência de dados e boas práticas com Spring Boot**.
+Projeto criado para praticar lógica de negócio, JPA/Hibernate, persistência de dados e boas práticas com Spring Boot, em camadas (Controller, Service, Repository, Entity/DTO).
 
----
+## Tecnologias
 
-## 🚀 Funcionalidades
+- Java 21
+- Spring Boot 3.5.6
+- Spring Web
+- Spring Data JPA / Hibernate
+- Spring Security
+- PostgreSQL (driver JDBC)
+- Maven (com Maven Wrapper)
 
-- Cadastro e gerenciamento de combustíveis (tipo, preço por litro e estoque)
-- Registro de vendas com cálculo automático do valor total
-- Atualização automática do estoque após cada venda
-- Persistência de dados com PostgreSQL
-- Estrutura baseada no padrão MVC (Controller, Service, Repository, Entity)
-- Configuração de banco de dados via `application.properties`
+## Pré-requisitos
 
----
+- JDK 21
+- PostgreSQL em execução, com um banco criado para a aplicação (o `application.properties` atual aponta para `gasolina` em `localhost:5432`)
 
-## 🧠 Tecnologias utilizadas
+## Configuração
 
-- **Java 17**
-- **Spring Boot 3**
-- **Spring Data JPA / Hibernate**
-- **PostgreSQL**
-- **Maven**
-- **Jakarta Persistence**
-- **Lombok** *(opcional, se for usar para reduzir boilerplate)*
-
----
-
-## 🗂️ Estrutura do Projeto
-
-sistema-posto-gasolina/
-├── src/
-│ ├── main/
-│ │ ├── java/com/sistemadepostodegasolina/demo/
-│ │ │ ├── controller/ # Controladores REST
-│ │ │ ├── dto/ # Objetos de transferência de dados
-│ │ │ ├── entity/ # Entidades (Fuel, FuelSales, ProductStore)
-│ │ │ ├── repository/ # Interfaces JPA
-│ │ │ ├── service/ # Regras de negócio
-│ │ │ └── DemoApplication.java
-│ │ └── resources/
-│ │ ├── static/
-│ │ ├── templates/
-│ │ └── application.properties
-├── pom.xml
-└── README.md
-
-
----
-
-## ⚙️ Configuração do Banco de Dados
-
-Crie um banco no PostgreSQL com o nome `posto_gasolina` e adicione suas credenciais no arquivo `application.properties`:
+Ajuste `src/main/resources/application.properties` com as suas credenciais locais (não versione senhas reais):
 
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/posto_gasolina
-spring.datasource.username=postgres
-spring.datasource.password=sua_senha_aqui
+spring.datasource.url=jdbc:postgresql://localhost:5432/gasolina
+spring.datasource.username=<seu-usuario>
+spring.datasource.password=<sua-senha>
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
-▶️ Como executar o projeto
-Clone o repositório:
+```
 
+## Como rodar
 
+```bash
 git clone https://github.com/CezinhaDev/sistema-posto-gasolina.git
-Entre na pasta do projeto:
-
-
 cd sistema-posto-gasolina
-Instale as dependências com o Maven:
+./mvnw spring-boot:run
+```
 
+A API sobe, por padrão, em `http://localhost:8080`.
 
-mvn clean install
-Execute a aplicação:
+> **Autenticação:** o Spring Security está configurado para exigir autenticação em **todos** os endpoints, com login via formulário (`formLogin`). Sem um usuário configurado, as requisições serão redirecionadas para a tela de login.
 
-bash
-Copiar código
-mvn spring-boot:run
-A API será iniciada em:
-👉 http://localhost:8080
+## Endpoints
 
-🧩 Endpoints principais (exemplo)
-Método	Endpoint	Descrição
-GET	/combustiveis	Lista todos os combustíveis
-POST	/combustiveis	Cadastra um novo combustível
-POST	/vendas	Registra uma venda e atualiza o estoque
-GET	/vendas	Lista todas as vendas realizadas
+### Combustíveis
 
-📘 Conceitos praticados
-Injeção de dependência (@Autowired)
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| GET | `/api/combustiveis` | Lista os combustíveis (`id`, `name`, `priceForLiter`, `quantityInLiters`) |
+| POST | `/api/combustiveis/vender?id={id}&litros={litros}` | Registra a venda e retorna `fuelName`, `litersSold`, `totalValue` e `saleDate` |
 
-Lógica de negócio em camadas (@Service)
+Exemplo:
 
-Criação e mapeamento de entidades com JPA (@Entity, @Table, @Id)
+```bash
+curl -X POST "http://localhost:8080/api/combustiveis/vender?id=1&litros=20"
+```
 
-Relacionamentos entre entidades (@ManyToOne, @OneToMany)
+### Usuários
 
-Persistência e consultas com JpaRepository
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| GET | `/api/usuarios` | Lista os usuários |
+| GET | `/api/usuarios/{name}` | Busca um usuário pelo nome |
+| POST | `/api/usuarios` | Cadastra um usuário (`name`, `password`, `type` — ex.: `ADMIN` ou `FUNCIONARIO`) |
 
-Boas práticas com Clean Code e padrões RESTful
+## Autor
 
-🧑‍💻 Autor
-César Henrique
-💼 Desenvolvedor Web & Suporte Técnico
-📎 GitHub
-📎 LinkedIn
-
+César Henrique — [GitHub](https://github.com/CezinhaDev)
