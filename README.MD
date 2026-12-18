@@ -24,9 +24,9 @@ Projeto criado para praticar lógica de negócio, JPA/Hibernate, persistência d
 Ajuste `src/main/resources/application.properties` com as suas credenciais locais (não versione senhas reais):
 
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/gasolina
-spring.datasource.username=<seu-usuario>
-spring.datasource.password=<sua-senha>
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/gasolina}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=${DB_PASSWORD}
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
